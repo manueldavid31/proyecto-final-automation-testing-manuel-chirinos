@@ -1,40 +1,97 @@
-# Pre-entrega - Automation Testing
+# Proyecto Final - Automation Testing
 
-Proyecto de automatización de pruebas sobre [SauceDemo](https://www.saucedemo.com/) utilizando Python, Selenium WebDriver y Pytest.
+Proyecto de automatización de pruebas utilizando **Python, Selenium WebDriver, Pytest y Requests**. Se realizan pruebas sobre la aplicación web SauceDemo y pruebas de API mediante JSONPlaceholder.
 
 ## Objetivo
 
-Automatizar y verificar cuatro funcionalidades de SauceDemo:
+Desarrollar un framework de automatización que permita verificar funcionalidades de una aplicación web y servicios API, aplicando buenas prácticas de organización y mantenimiento del código.
 
-1. Inicio de sesión exitoso.
-2. Visualización del catálogo de productos y sus elementos principales.
-3. Incorporación de un producto al carrito y verificación de su presencia.
-4. Ordenamiento alfabético de los productos de A a Z.
-## Tecnologías
+## Funcionalidades automatizadas
 
-- Python 3.10 o superior
-- Selenium WebDriver
-- Pytest
-- pytest-html
-- Git y GitHub
+### Pruebas UI - SauceDemo
+
+1. Inicio de sesión exitoso y fallido.
+2. Validación de usuarios mediante datos parametrizados desde JSON.
+3. Visualización del catálogo de productos.
+4. Ordenamiento alfabético de productos.
+5. Incorporación de productos al carrito.
+6. Verificación del contenido del carrito.
+7. Proceso de checkout y confirmación de compra.
+
+### Pruebas API - JSONPlaceholder
+
+1. GET: obtener una publicación.
+2. POST: enviar una nueva publicación.
+3. DELETE: enviar una solicitud de eliminación.
+
+**Nota:** JSONPlaceholder es una API de prueba. Las operaciones POST y DELETE simulan las modificaciones y no persisten los cambios como una API de producción.
+
+## Tecnologías utilizadas
+
+- Python 3.10 o superior.
+- Selenium WebDriver.
+- Pytest.
+- Requests.
+- pytest-html.
+- Google Chrome.
+- Git y GitHub.
+
+## Arquitectura y organización
+
+El proyecto utiliza el patrón **Page Object Model (POM)** para separar las interacciones con la interfaz de usuario de los casos de prueba.
+
+## Estructura del proyecto
+
+```text
+pre-entrega-automation-testing/
+├── data/
+│   └── usuarios.json
+├── pages/
+│   ├── __init__.py
+│   ├── login_page.py
+│   ├── inventory_page.py
+│   ├── cart_page.py
+│   └── checkout_page.py
+├── reports/
+│   ├── evidencias/
+│   ├── reporte.html
+│   └── ejecucion.log
+├── tests/
+│   ├── api/
+│   │   └── test_api.py
+│   ├── ui/
+│   │   ├── test_login.py
+│   │   ├── test_inventory.py
+│   │   └── test_cart_checkout.py
+│   └── conftest.py
+├── utils/
+│   ├── __init__.py
+│   └── browser.py
+├── .gitignore
+├── pytest.ini
+├── requirements.txt
+└── README.md
+```
 
 ## Requisitos previos
 
-- Tener Python instalado.
-- Tener Google Chrome instalado.
-- Tener conexión a Internet para acceder a SauceDemo e instalar dependencias.
+- Python instalado.
+- Google Chrome instalado.
+- Conexión a Internet.
 
-El proyecto utiliza ChromeDriver para controlar Google Chrome. En instalaciones compatibles, Selenium Manager puede gestionar el controlador automáticamente. Si existen restricciones del sistema, puede configurarse un controlador manual.
+El proyecto utiliza ChromeDriver para controlar Google Chrome.
 
 ## Instalación
 
-Abrir una terminal en la carpeta del proyecto y ejecutar:
+Clonar el repositorio y abrir una terminal en su carpeta.
+
+Crear un entorno virtual:
 
 ```bash
 python -m venv .venv
 ```
 
-Activar el entorno virtual:
+Activarlo:
 
 **Windows (PowerShell):**
 ```powershell
@@ -59,46 +116,53 @@ python -m pip install -r requirements.txt
 
 ## Ejecución de las pruebas
 
-Ejecutar todas las pruebas y generar el reporte HTML:
+Ejecutar todos los tests:
+
+```bash
+python -m pytest -v
+```
+
+Ejecutar únicamente las pruebas de interfaz:
+
+```bash
+python -m pytest tests/ui -v
+```
+
+Ejecutar únicamente las pruebas de API:
+
+```bash
+python -m pytest tests/api -v
+```
+
+Generar el reporte HTML:
 
 ```bash
 python -m pytest -v --html=reports/reporte.html --self-contained-html
 ```
 
-Para ejecutar un solo archivo:
+## Reportes y evidencias
 
-```bash
-python -m pytest tests/test_saucedemo.py -v
-```
-
-Al finalizar, el reporte queda en `reports/reporte.html`. Si una prueba falla, se intenta guardar una captura en `reports/evidencias/`. El archivo `reports/ejecucion.log` registra los eventos de ejecución.
-
-## Estructura del proyecto
-
-```text
-pre-entrega-automation-testing/
-├── tests/
-│   ├── conftest.py
-│   └── test_saucedemo.py
-├── utils/
-│   ├── __init__.py
-│   ├── browser.py
-│   └── saucedemo.py
-├── reports/
-│   └── .gitkeep
-├── .gitignore
-├── pytest.ini
-├── requirements.txt
-└── README.md
-```
+- `reports/reporte.html`: reporte HTML con resultados y duración de las pruebas.
+- `reports/evidencias/`: capturas de pantalla generadas cuando falla una prueba de interfaz.
+- `reports/ejecucion.log`: registro de eventos de ejecución.
 
 ## Credenciales de práctica
+
+Para SauceDemo:
 
 - Usuario: `standard_user`
 - Contraseña: `secret_sauce`
 
-Son credenciales públicas proporcionadas por el sitio demo SauceDemo; no utilizar contraseñas personales.
+Son credenciales públicas de demostración. No utilizar contraseñas personales.
 
-## Notas
+## Resultados de validación
 
-Cada prueba inicia su propia sesión del navegador para que sea independiente de las demás. El navegador se cierra al finalizar cada prueba.
+En la última ejecución completa se obtuvieron:
+
+- 10 pruebas ejecutadas.
+- 10 pruebas aprobadas.
+- 0 pruebas fallidas.
+
+## Autor
+
+Proyecto académico de Automation Testing.

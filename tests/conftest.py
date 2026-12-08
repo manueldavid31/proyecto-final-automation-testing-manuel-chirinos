@@ -1,19 +1,24 @@
+
 """Configuración compartida por los tests."""
 
 import logging
+from datetime import datetime
 from pathlib import Path
 
 import pytest
 
 from utils.browser import crear_driver
 
-CARPETA_EVIDENCIAS = Path("reports/evidencias")
+
+PROYECTO = Path(__file__).resolve().parents[1]
+CARPETA_EVIDENCIAS = PROYECTO / "reports" / "evidencias"
 CARPETA_EVIDENCIAS.mkdir(parents=True, exist_ok=True)
 
 logging.basicConfig(
-    filename="reports/ejecucion.log",
+    filename=PROYECTO / "reports" / "ejecucion.log",
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
+    encoding="utf-8",
 )
 
 
@@ -27,14 +32,21 @@ def driver():
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-    """Guarda una captura cuando un test falla durante su ejecución."""
+    """Guarda una captura cuando falla un test de interfaz."""
     resultado = yield
     reporte = resultado.get_result()
 
     if reporte.when == "call" and reporte.failed:
         navegador = item.funcargs.get("driver")
+
         if navegador:
-            nombre = item.name.replace("/", "_")
-            ruta = CARPETA_EVIDENCIAS / f"{nombre}.png"
+            fecha = datetime.now().strftime("%Y%m%d_%H%M%S")
+            nombre = item.nodeid.replace("/", "_").replace("\\", "_")
+            ruta = CARPETA_EVIDENCIAS / f"{fecha}_{nombre}.png"
+
             navegador.save_screenshot(str(ruta))
-            logging.error("Falló %s. Captura guardada en %s", item.name, ruta)
+            logging.error(
+                "Falló %s. Captura guardada en %s",
+                item.nodeid,
+                ruta
+            )
