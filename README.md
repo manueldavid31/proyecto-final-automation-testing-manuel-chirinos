@@ -23,6 +23,7 @@ Desarrollar un framework de automatización que permita verificar funcionalidade
 1. GET: obtener una publicación.
 2. POST: enviar una nueva publicación.
 3. DELETE: enviar una solicitud de eliminación.
+4. GET: verificar respuesta 404 para una publicación inexistente.
 
 **Nota:** JSONPlaceholder es una API de prueba. Las operaciones POST y DELETE simulan las modificaciones y no persisten los cambios como una API de producción.
 
@@ -159,10 +160,9 @@ Son credenciales públicas de demostración. No utilizar contraseñas personales
 
 En la última ejecución completa se obtuvieron:
 
-- 10 pruebas ejecutadas.
-- 10 pruebas aprobadas.
+- 11 pruebas ejecutadas.
+- 11 pruebas aprobadas.
 - 0 pruebas fallidas.
-
 ## Autor
 
 Proyecto académico de Automation Testing.
