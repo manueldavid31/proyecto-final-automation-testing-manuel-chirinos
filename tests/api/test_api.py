@@ -62,3 +62,13 @@ def test_eliminar_publicacion():
     assert respuesta.status_code == 200
 
     logging.info("DELETE: solicitud de eliminación aceptada.")
+def test_publicacion_inexistente():
+    """Verifica que GET devuelva 404 para una publicación inexistente."""
+    respuesta = requests.get(
+        f"{BASE_URL}/posts/999999",
+        timeout=15
+    )
+
+    assert respuesta.status_code == 404
+
+    logging.info("GET: recurso inexistente devuelve 404 correctamente.")
