@@ -45,8 +45,13 @@ def test_completar_checkout(driver):
         apellido="Chirinos",
         codigo_postal="1000"
     )
+
     checkout.continuar()
-    
+
+    print("URL DESPUÉS DE CONTINUAR:", driver.current_url)
+    print("PÁGINA DESPUÉS DE CONTINUAR:")
+    print(driver.find_element("tag name", "body").text)
+
     checkout.finalizar_compra()
 
     mensaje = checkout.obtener_mensaje_confirmacion()
